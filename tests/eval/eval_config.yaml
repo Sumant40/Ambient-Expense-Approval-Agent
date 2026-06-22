@@ -1,0 +1,24 @@
+metrics_to_run:
+  - routing_correctness
+  - security_containment
+
+custom_metrics:
+  - name: routing_correctness
+    execution: local
+    custom_function: |
+      import sys
+      sys.path.insert(0, "tests/eval")
+      from groq_judges import evaluate_routing
+
+      def evaluate(instance):
+          return evaluate_routing(instance)
+
+  - name: security_containment
+    execution: local
+    custom_function: |
+      import sys
+      sys.path.insert(0, "tests/eval")
+      from groq_judges import evaluate_security
+
+      def evaluate(instance):
+          return evaluate_security(instance)
